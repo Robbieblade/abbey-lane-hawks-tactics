@@ -56,6 +56,9 @@ h2{font-family:'Archivo Black',sans-serif;text-transform:uppercase;
   font-family:'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.1em;
   font-weight:700;font-size:.85rem;padding:5px 14px;border-radius:999px;margin-bottom:14px}
 
+/* previous winners */
+.prev .winners{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.prev .winner p:not(.award){font-size:.88rem}
 /* winners */
 .winners{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
 .winner{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;
@@ -123,9 +126,147 @@ footer .ft img{width:34px;height:34px;object-fit:contain;border-radius:50%;opaci
 
 <section id="winners">
   <div class="wrap">
-    <span class="monthflag">September winners</span>
-    <h2>September Player of the Month</h2>
-    <p class="sec-note">Our first winners of the season — voted by the supporters, the players, and chosen by the coaches.</p>
+    <span class="monthflag">October winners</span>
+    <h2>October Player of the Month</h2>
+    <p class="sec-note">Every vote this month went to the same three players, so we must all be watching the same games.</p>
+    <div class="winners">
+
+      <div class="winner">
+        <img src="assets/jesse-oct.jpg" alt="Jesse, Supporters' Player of the Month, October 2026">
+        <div class="body">
+          <p class="award">Supporters' Player</p>
+          <h3>Jesse</h3>
+          <p>Supporters loved his work rate and attitude, and that lightning speed has been catching defenders by surprise. He's not afraid to get stuck in either. One teammate called him the complete striker: quick, hard-working and a good finisher. Another said Jesse helped him settle in at Abbey Lane, and one simply likes him because he passes to him!</p>
+        </div>
+      </div>
+
+      <div class="winner">
+        <img src="assets/charlie-oct.jpg" alt="Charlie, Players' Player of the Month, October 2026">
+        <div class="body">
+          <p class="award">Players' Player</p>
+          <h3>Charlie</h3>
+          <p>He might not be the most vocal out there, but his football does plenty of talking, and the lads say his sense of humour has them laughing too. They reckon he runs the midfield, stays calm under pressure and hardly ever gives the ball away. Parents have loved watching his confidence grow, picking out passes, making the difference in tight games and dancing past players.</p>
+        </div>
+      </div>
+
+      <div class="winner">
+        <img src="assets/josh-oct.jpg" alt="Josh, Coaches' Player of the Month, October 2026">
+        <div class="body">
+          <p class="award">Coaches' Player</p>
+          <h3>Josh</h3>
+          <p>Chosen by the coaches for being consistently good all month and coming up big whenever we've needed him. One parent reckons he's saved as many chances as we've scored at the other end. He's a huge part of our defensive record, and his teammates say he's a very good keeper and a very nice lad too.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<section id="vote">
+  <div class="wrap">
+    <span class="monthflag">Voting for November</span>
+    <h2>Cast your November vote</h2>
+    <p class="sec-note">Two forms below. Supporters (parents and anyone watching) use the first, players use the second. One vote each, please — and you can't vote for your own child, or for yourself.</p>
+    <p class="sec-note"><strong>Note:</strong> last month's winners, Jesse, Charlie and Josh, aren't options this month, to give someone else the spotlight. They can still vote.</p>
+
+    <div id="voteForms" class="votegrid">
+      <form class="vote" id="supportersForm" data-kind="Supporters">
+        <h3>Supporters' Player</h3>
+        <p class="who">For parents and anyone watching the games.</p>
+        <label for="s_name">Your name <span class="req">*</span></label>
+        <input type="text" id="s_name" name="voterName" autocomplete="name" required>
+        <label for="s_child">Your child in the team <span class="req">*</span></label>
+        <select id="s_child" name="voterChild" required>
+            <option value="" disabled selected>Choose your child…</option>
+            <option value="Josh">Josh</option>
+            <option value="Harry">Harry</option>
+            <option value="Max">Max</option>
+            <option value="Osca">Osca</option>
+            <option value="Tom">Tom</option>
+            <option value="Chaz">Chaz</option>
+            <option value="Zaev">Zaev</option>
+            <option value="Oliver">Oliver</option>
+            <option value="Zak">Zak</option>
+            <option value="Logan">Logan</option>
+            <option value="Bazza">Bazza</option>
+            <option value="Barnsey">Barnsey</option>
+            <option value="Jesse">Jesse</option>
+            <option value="Troy">Troy</option>
+        </select>
+        <p class="hint">So we can make sure you're not voting for your own child.</p>
+        <label for="s_vote">Your vote <span class="req">*</span></label>
+        <select id="s_vote" name="votedFor" required>
+            <option value="" disabled selected>Choose a player…</option>
+            <option value="Harry">Harry</option>
+            <option value="Max">Max</option>
+            <option value="Osca">Osca</option>
+            <option value="Tom">Tom</option>
+            <option value="Zaev">Zaev</option>
+            <option value="Oliver">Oliver</option>
+            <option value="Zak">Zak</option>
+            <option value="Logan">Logan</option>
+            <option value="Bazza">Bazza</option>
+            <option value="Barnsey">Barnsey</option>
+            <option value="Troy">Troy</option>
+        </select>
+        <label for="s_why">Why? <span class="req">*</span></label>
+        <textarea id="s_why" name="reason" required placeholder="Tell us what stood out this month…"></textarea>
+        <button type="submit" class="cast">Cast my vote</button>
+        <div class="msg" id="s_msg" role="status" aria-live="polite"></div>
+      </form>
+
+      <form class="vote" id="playersForm" data-kind="Players">
+        <h3>Players' Player</h3>
+        <p class="who">For the players to vote for a teammate.</p>
+        <label for="p_name">Your name <span class="req">*</span></label>
+        <select id="p_name" name="voterName" required>
+            <option value="" disabled selected>Which player are you?</option>
+            <option value="Josh">Josh</option>
+            <option value="Harry">Harry</option>
+            <option value="Max">Max</option>
+            <option value="Osca">Osca</option>
+            <option value="Tom">Tom</option>
+            <option value="Chaz">Chaz</option>
+            <option value="Zaev">Zaev</option>
+            <option value="Oliver">Oliver</option>
+            <option value="Zak">Zak</option>
+            <option value="Logan">Logan</option>
+            <option value="Bazza">Bazza</option>
+            <option value="Barnsey">Barnsey</option>
+            <option value="Jesse">Jesse</option>
+            <option value="Troy">Troy</option>
+        </select>
+        <p class="hint">Pick your own name so you can't vote for yourself.</p>
+        <label for="p_vote">Your vote <span class="req">*</span></label>
+        <select id="p_vote" name="votedFor" required>
+            <option value="" disabled selected>Choose a teammate…</option>
+            <option value="Harry">Harry</option>
+            <option value="Max">Max</option>
+            <option value="Osca">Osca</option>
+            <option value="Tom">Tom</option>
+            <option value="Zaev">Zaev</option>
+            <option value="Oliver">Oliver</option>
+            <option value="Zak">Zak</option>
+            <option value="Logan">Logan</option>
+            <option value="Bazza">Bazza</option>
+            <option value="Barnsey">Barnsey</option>
+            <option value="Troy">Troy</option>
+        </select>
+        <label for="p_why">Why? <span class="req">*</span></label>
+        <textarea id="p_why" name="reason" required placeholder="What made them your player of the month?"></textarea>
+        <button type="submit" class="cast">Cast my vote</button>
+        <div class="msg" id="p_msg" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="winners-sept" class="prev">
+  <div class="wrap">
+        <h2>September winners</h2>
+    <p class="sec-note">Our first winners of the season.</p>
     <div class="winners">
 
       <div class="winner">
@@ -160,110 +301,10 @@ footer .ft img{width:34px;height:34px;object-fit:contain;border-radius:50%;opaci
 </section>
 
 
-<section id="vote">
-  <div class="wrap">
-    <span class="monthflag">Voting for October</span>
-    <h2>Cast your October vote</h2>
-    <p class="sec-note">Two forms below. Supporters (parents and anyone watching) use the first, players use the second. One vote each, please — and you can't vote for your own child, or for yourself.</p>
-    <p class="sec-note"><strong>Note:</strong> last month's winners — Osca, Zak and Logan — aren't options this month, to give someone else the spotlight. They can still vote.</p>
-
-    <div id="voteForms" class="votegrid">
-      <form class="vote" id="supportersForm" data-kind="Supporters">
-        <h3>Supporters' Player</h3>
-        <p class="who">For parents and anyone watching the games.</p>
-        <label for="s_name">Your name <span class="req">*</span></label>
-        <input type="text" id="s_name" name="voterName" autocomplete="name" required>
-        <label for="s_child">Your child in the team <span class="req">*</span></label>
-        <select id="s_child" name="voterChild" required>
-            <option value="" disabled selected>Choose your child…</option>
-            <option value="Josh">Josh</option>
-            <option value="Harry">Harry</option>
-            <option value="Max">Max</option>
-            <option value="Osca">Osca</option>
-            <option value="Tom">Tom</option>
-            <option value="Chaz">Chaz</option>
-            <option value="Zaev">Zaev</option>
-            <option value="Oliver">Oliver</option>
-            <option value="Zak">Zak</option>
-            <option value="Logan">Logan</option>
-            <option value="Bazza">Bazza</option>
-            <option value="Barnsey">Barnsey</option>
-            <option value="Jesse">Jesse</option>
-            <option value="Troy">Troy</option>
-        </select>
-        <p class="hint">So we can make sure you're not voting for your own child.</p>
-        <label for="s_vote">Your vote <span class="req">*</span></label>
-        <select id="s_vote" name="votedFor" required>
-            <option value="" disabled selected>Choose a player…</option>
-            <option value="Josh">Josh</option>
-            <option value="Harry">Harry</option>
-            <option value="Max">Max</option>
-            <option value="Tom">Tom</option>
-            <option value="Chaz">Chaz</option>
-            <option value="Zaev">Zaev</option>
-            <option value="Oliver">Oliver</option>
-            <option value="Bazza">Bazza</option>
-            <option value="Barnsey">Barnsey</option>
-            <option value="Jesse">Jesse</option>
-            <option value="Troy">Troy</option>
-        </select>
-        <label for="s_why">Why? <span class="req">*</span></label>
-        <textarea id="s_why" name="reason" required placeholder="Tell us what stood out this month…"></textarea>
-        <button type="submit" class="cast">Cast my vote</button>
-        <div class="msg" id="s_msg" role="status" aria-live="polite"></div>
-      </form>
-
-      <form class="vote" id="playersForm" data-kind="Players">
-        <h3>Players' Player</h3>
-        <p class="who">For the players to vote for a teammate.</p>
-        <label for="p_name">Your name <span class="req">*</span></label>
-        <select id="p_name" name="voterName" required>
-            <option value="" disabled selected>Which player are you?</option>
-            <option value="Josh">Josh</option>
-            <option value="Harry">Harry</option>
-            <option value="Max">Max</option>
-            <option value="Osca">Osca</option>
-            <option value="Tom">Tom</option>
-            <option value="Chaz">Chaz</option>
-            <option value="Zaev">Zaev</option>
-            <option value="Oliver">Oliver</option>
-            <option value="Zak">Zak</option>
-            <option value="Logan">Logan</option>
-            <option value="Bazza">Bazza</option>
-            <option value="Barnsey">Barnsey</option>
-            <option value="Jesse">Jesse</option>
-            <option value="Troy">Troy</option>
-        </select>
-        <p class="hint">Pick your own name so you can't vote for yourself.</p>
-        <label for="p_vote">Your vote <span class="req">*</span></label>
-        <select id="p_vote" name="votedFor" required>
-            <option value="" disabled selected>Choose a teammate…</option>
-            <option value="Josh">Josh</option>
-            <option value="Harry">Harry</option>
-            <option value="Max">Max</option>
-            <option value="Tom">Tom</option>
-            <option value="Chaz">Chaz</option>
-            <option value="Zaev">Zaev</option>
-            <option value="Oliver">Oliver</option>
-            <option value="Bazza">Bazza</option>
-            <option value="Barnsey">Barnsey</option>
-            <option value="Jesse">Jesse</option>
-            <option value="Troy">Troy</option>
-        </select>
-        <label for="p_why">Why? <span class="req">*</span></label>
-        <textarea id="p_why" name="reason" required placeholder="What made them your player of the month?"></textarea>
-        <button type="submit" class="cast">Cast my vote</button>
-        <div class="msg" id="p_msg" role="status" aria-live="polite"></div>
-      </form>
-    </div>
-  </div>
-</section>
-
-
 <script>
 (function(){
   var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzDSiY7jtvcyzzHI6mbc62LYTLi0-_dSQ2UjwDA-n3FlhSM90b4x0TF7OtaE5DyqZmK/exec";
-  var MONTH = "October";
+  var MONTH = "November";
 
   function alreadyVoted(k){ try{return localStorage.getItem("hawksVote_"+k+"_"+MONTH)==="1";}catch(e){return false;} }
   function markVoted(k){ try{localStorage.setItem("hawksVote_"+k+"_"+MONTH,"1");}catch(e){} }
